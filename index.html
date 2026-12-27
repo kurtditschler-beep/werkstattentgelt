@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; form-action 'none'">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1d2bd8" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#171f8f" media="(prefers-color-scheme:dark)">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Werkstattentgelt">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Werkstattentgelt 2027 abrechnen</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0e18);--ink:light-dark(#14110f,#f1f1f5);--mut:light-dark(#55565f,#aeb0bf);--line:light-dark(#d5d7df,#30334a);--soft:light-dark(#f1f2f6,#171a2b);--field:light-dark(#1d2bd8,#171f8f);--lt:light-dark(#1d2bd8,#7f8cff);--ma:light-dark(#e07a1f,#d9782a);--bund:light-dark(#0f8f84,#1f9e92);--err:light-dark(#b3201a,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:500;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,46px)}h2{font-size:26px;margin-bottom:14px}h3{font-size:20px}
+p{margin:0;max-width:68ch}.mut{color:var(--mut);font-size:14px}
+.wrap{max-width:1240px;margin:auto;padding-inline:max(5vw,16px)}
+.num,td,th{font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ma);outline-offset:2px}
+.btn{min-height:44px;padding:9px 18px;border:1px solid var(--ink);border-radius:6px;background:none;cursor:pointer;font-weight:500}
+.btn.main{background:var(--field);border-color:var(--field);color:#fff}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--field);color:#fff;padding-block:26px 0}
+.top p{color:#dfe2ff;margin-top:10px}
+.steps{display:flex;gap:4px;margin-top:22px}
+.steps a{flex:0 1 auto;color:#fff;text-decoration:none;padding:12px 18px;min-height:46px;border-radius:8px 8px 0 0;font-weight:500}
+.steps a[aria-current]{background:var(--bg);color:var(--ink)}
+</style>
+<header class="top"><div class="wrap">
+<h1>Werkstattentgelt 2027 abrechnen</h1>
+<p>Arbeitsbereich einer anerkannten Werkstatt für behinderte Menschen, Personengruppe 107. Alle Eingaben bleiben auf diesem Gerät und werden nicht gespeichert.</p>
+<nav class="steps" aria-label="Schritte"><a href="#daten" id="navD">1. Daten erfassen</a><a href="#dashboard" id="navB">2. Dashboard</a></nav>
+</div></header>
+
+<style>
+#vD{padding-block:28px 56px}
+.intro{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:8px}
+.intro p{flex:1 1 320px}
+fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:22px 0 24px;display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:14px 32px}
+legend{display:contents}
+.lg{font:500 22px/1.15 Spectral,Georgia,serif}.lg small{display:block;font:400 14px/1.45 Inter,sans-serif;color:var(--mut);margin-top:6px}
+.fs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px 20px;align-items:start}
+.f label,.f .q{display:block;font-weight:500;font-size:15px;margin-bottom:5px}
+.f input:not([type=checkbox]):not([type=radio]),.f select{width:100%;min-height:46px;padding:9px 12px;border:1px solid var(--mut);border-radius:6px;background:var(--bg)}
+.f small{display:block;color:var(--mut);font-size:13px;margin-top:5px}
+.f .ck{display:flex;gap:9px;align-items:center;font-weight:400;min-height:44px;margin:0;cursor:pointer}
+.ck input{width:20px;height:20px;accent-color:var(--field)}
+.f .e{color:var(--err);font-weight:500}
+.f [aria-invalid=true]{border-color:var(--err)!important;border-width:2px!important}
+details{border-top:1px solid var(--line);padding-block:14px}summary{cursor:pointer;min-height:44px;padding-block:10px;font-weight:500}
+.go{border-top:1px solid var(--line);padding-top:22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+@media(max-width:760px){fieldset{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main>
+<section id="vD" class="wrap" aria-label="Daten erfassen">
+<div id="inst" hidden><p id="instT"></p><button class="btn" type="button" id="instB" hidden>App installieren</button></div>
+<div class="intro"><p id="bsp" class="mut">Die Felder enthalten erfundene Beispielwerte.</p>
+<button class="btn" type="button" id="b1">Beispiel ohne Einmalzahlung</button><button class="btn" type="button" id="b2">Beispiel mit Einmalzahlung</button><button class="btn" type="button" id="b3">Beispiel über 826 Euro</button><button class="btn" type="button" id="b0">Felder leeren</button></div>
+<form id="form" novalidate>
+<fieldset><legend><span class="lg">Person und Monat<small>Aus Gründen des Datenschutzes genügt die Personalnummer.</small></span></legend><div class="fs">
+<div class="f"><label for="pers">Personalnummer oder Kürzel</label><input id="pers" autocomplete="off" value="B-107"></div>
+<div class="f"><label for="geb">Geburtsdatum</label><input id="geb" type="date" value="1990-05-14"><small>wichtig für Kinderlosenzuschlag und Regelaltersgrenze</small></div>
+<div class="f"><label for="mon">Abrechnungsmonat</label><select id="mon"></select></div>
+<div class="f"><label for="tage">Sozialversicherungstage</label><input id="tage" inputmode="numeric" value="30"><small>voller Monat = 30</small></div>
+<div class="f"><label for="fehl">Unbezahlte Fehltage</label><input id="fehl" inputmode="numeric" value="0"><small>Kalendertage mit unbezahltem Urlaub oder unentschuldigtem Fehlen</small></div>
+</div></fieldset>
+<fieldset><legend><span class="lg">Entgelt<small>Arbeitsentgelt zahlt die Werkstatt aus ihrem Arbeitsergebnis. Arbeitsförderungsgeld zahlt der Leistungsträger dazu. Beides zusammen ist beitragspflichtig.</small></span></legend><div class="fs">
+<div class="f"><label for="grund">Grundbetrag, laufend</label><input id="grund" inputmode="decimal" value="133,00"><small>mindestens 133 Euro (§ 221 Abs. 2 SGB IX, § 125 SGB III)</small></div>
+<div class="f"><label for="steig">Steigerungsbetrag, laufend</label><input id="steig" inputmode="decimal" value="95,00"><small>nach Arbeitsmenge und Arbeitsgüte</small></div>
+<div class="f"><span class="q">Arbeitsförderungsgeld</span><label class="ck"><input type="checkbox" id="afauto" checked> automatisch nach § 59 SGB IX</label><input id="af" inputmode="decimal" value="52,00" aria-label="Arbeitsförderungsgeld in Euro" hidden><small id="afh"></small></div>
+<div class="f"><label for="einmal">Einmaliges Arbeitsentgelt</label><input id="einmal" inputmode="decimal" value="0,00"><small>zum Beispiel Weihnachtsgeld, im Monat der Zahlung. Es mindert das Arbeitsförderungsgeld.</small></div>
+<div class="f jf" hidden><label for="vor">Beitragspflichtiges Entgelt, Januar bis Vormonat</label><input id="vor" inputmode="decimal" value=""><small>leer = laufendes Entgelt dieses Monats mal Zahl der Vormonate</small></div>
+<div class="f jf" hidden><label for="jt">Sozialversicherungstage, Januar bis zu diesem Monat</label><input id="jt" inputmode="numeric" value=""><small>leer = 30 je Vormonat und die Tage dieses Monats</small></div>
+<div class="f jf" hidden><span class="q">Märzklausel</span><label class="ck"><input type="checkbox" id="vj" checked> schon 2026 in dieser Werkstatt beschäftigt</label><small>wichtig bei Einmalzahlungen von Januar bis März</small></div>
+</div></fieldset>
+<fieldset><legend><span class="lg">Versicherung<small>Bestimmt Beitragsgruppe und Beitragssätze.</small></span></legend><div class="fs">
+<div class="f"><label for="rente">Rente</label><select id="rente"><option value="keine">keine oder teilweise Erwerbsminderung</option><option value="em">Rente wegen voller Erwerbsminderung</option><option value="alt">Altersvollrente</option></select><small id="rah"></small></div>
+<div class="f" id="vf" hidden><span class="q">Rentenversicherung nach der Regelaltersgrenze</span><label class="ck"><input type="checkbox" id="verz"> auf die Versicherungsfreiheit verzichtet</label><small>schriftliche Erklärung nach § 5 Abs. 4 SGB VI</small></div>
+<div class="f"><label for="kind">Elterneigenschaft</label><select id="kind"><option value="nein">kinderlos</option><option value="ja">Kind oder Kinder, nachgewiesen</option></select><small>Auch Kinder über 25 Jahre zählen als Nachweis.</small></div>
+<div class="f" id="kf" hidden><label for="kz">Zahl der Kinder unter 25 Jahren</label><input id="kz" inputmode="numeric" value="0"><small>Ein Kind zählt bis zum Ende des Monats, in dem es das 25. Lebensjahr vollendet oder vollendet hätte.</small></div>
+<div class="f"><label for="zbk">Zusatzbeitrag der Krankenkasse in Prozent</label><input id="zbk" inputmode="decimal" value="2,90"><small>gilt nur, wenn das laufende Entgelt über 20 Prozent der Bezugsgröße liegt</small></div>
+</div></fieldset>
+<fieldset><legend><span class="lg">Zuständiger Leistungsträger<small>Erstattet die Beiträge, die nicht der Bund übernimmt (§ 63 Abs. 2 SGB IX).</small></span></legend><div class="fs">
+<div class="f"><label for="lt">Leistungsträger</label><select id="lt"><option>Träger der Eingliederungshilfe</option><option>Träger der Unfallversicherung</option><option>Träger der Sozialen Entschädigung</option><option>Träger der Soldatenentschädigung</option><option>Träger der öffentlichen Jugendhilfe</option></select></div>
+<div class="f"><label for="ltn">Name der Behörde</label><input id="ltn" autocomplete="off" value="Musterkreis, Sozialamt"></div>
+<div class="f"><label for="az">Aktenzeichen</label><input id="az" autocomplete="off" value="EGH 4711/27"></div>
+<div class="f"><label for="land">Land der Werkstatt</label><select id="land"></select><small>Das Land zahlt die Erstattung des Bundes aus.</small></div>
+</div></fieldset>
+<fieldset><legend><span class="lg">Weitere Abzüge<small>Nur wenn vorhanden. Die Seite berechnet keine Lohnsteuer.</small></span></legend><div class="fs">
+<div class="f"><label for="steuer">Lohnsteuer und Zuschläge</label><input id="steuer" inputmode="decimal" value="0,00"></div>
+<div class="f"><label for="sonst">Sonstige Abzüge</label><input id="sonst" inputmode="decimal" value="0,00"><small>zum Beispiel Mittagessen</small></div>
+</div></fieldset>
+<details><summary>Rechenwerte 2027 ansehen oder ändern</summary><div class="fs" id="werte" style="padding-block:10px 6px"></div><p class="mut" style="padding-bottom:12px">Nur ändern, wenn sich ein amtlicher Wert ändert.</p></details>
+<div class="go"><button class="btn main" type="submit">Dashboard erstellen</button><span id="fe" class="f" role="alert"></span></div>
+</form>
+</section>
+
+<style>
+.res{background:var(--field);color:#fff;padding-block:28px 30px}
+.res .g{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr);gap:28px 48px;align-items:end}
+.bgs{display:flex;gap:10px;margin-top:14px}
+.bgs div{flex:1 1 0;max-width:112px;border-top:2px solid #fff;padding-top:6px;font-size:13px;line-height:1.3;color:#dfe2ff}
+.bgs b{display:block;font:500 clamp(48px,8vw,76px)/.95 Spectral,Georgia,serif;color:#fff}
+.kp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px}
+.kp div{border-top:1px solid #ffffff66;padding-top:8px;font-size:14px;color:#dfe2ff}
+.kp b{display:block;font-size:clamp(22px,3vw,30px);font-weight:600;color:#fff;font-variant-numeric:tabular-nums;line-height:1.2}
+.res .hd{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:22px}
+.res .btn{border-color:#fff}.res h2{margin:0;font-size:30px}.res .mut{color:#dfe2ff}
+.blk{padding-block:34px 0}.last{padding-bottom:60px}
+.rul{position:relative;margin-top:10px}
+.rl{display:flex;justify-content:space-between;gap:12px;font-size:14px;margin-bottom:6px}.rl b{font-weight:600}
+.bar{display:flex;gap:2px;height:30px}.bar i{display:block;min-width:4px;border-radius:3px}
+.tk{position:relative;height:44px;font-size:13px;color:var(--mut)}
+.tk span{position:absolute;top:0;padding-top:12px;white-space:nowrap}.tk span::before{content:"";position:absolute;top:-34px;height:44px;width:2px;background:var(--ink);left:50%}
+.tk .z{transform:translateX(-50%)}.tk .a{right:0}.tk .a::before{left:auto;right:0}
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 28px;margin-top:12px;font-size:14px}
+.who div{position:relative;padding-left:20px}.who i{position:absolute;left:0;top:7px;width:12px;height:12px;border-radius:3px}
+.who b{display:block;font-size:21px;font-weight:600;font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px 48px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+caption{text-align:left;color:var(--mut);font-size:14px;padding-bottom:8px}
+th,td{padding:10px 10px;text-align:right;border-bottom:1px solid var(--line);vertical-align:top;white-space:nowrap}
+th{font-weight:500;font-size:13px;color:var(--mut);vertical-align:bottom;white-space:normal}
+th:first-child,td:first-child,.l{text-align:left!important}td:first-child{padding-left:0}th:first-child{padding-left:0}
+td.l{white-space:normal;color:var(--mut);font-size:14px}
+tfoot td{border-top:2px solid var(--ink);border-bottom:0;font-weight:600}
+.big td{font-size:18px}
+.hin{list-style:none;margin:0;padding:0}.hin li{border-top:1px solid var(--line);padding:12px 0;max-width:72ch}.hin b{display:block;font-weight:600}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+#tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;padding:6px 10px;border-radius:5px;max-width:260px}
+a{color:var(--lt)}.top a{color:inherit}.res a.btn{color:#fff}
+@media(max-width:860px){.res .g,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:14px}th,td{padding:9px 7px}.who{grid-template-columns:minmax(0,1fr)}.rl{flex-direction:column;gap:0}.scroll .name{position:sticky;left:0;background:var(--bg);white-space:normal;width:30vw}}
+</style>
+<section id="vB" aria-label="Dashboard" hidden>
+<div class="res"><div class="wrap">
+<div class="hd"><div><h2 id="oT"></h2><p class="mut" id="oP"></p></div><a class="btn" href="#daten" style="text-decoration:none">Daten ändern</a></div>
+<div class="g"><div><span>Beitragsgruppenschlüssel, Personengruppe 107</span><div class="bgs" id="oBgs"></div></div><div class="kp" id="oKp"></div></div>
+</div></div>
+<div class="wrap">
+<div class="blk" id="oM" role="alert" hidden><h2>Märzklausel beachten</h2><p id="oMt"></p></div>
+<div class="blk"><h2 id="oFall"></h2><p id="oFallT" style="margin-bottom:20px"></p>
+<div class="rul"><div class="rl" id="oRl"></div><div class="bar" id="oRb"></div><div class="tk" id="oTk"></div></div></div>
+<div class="blk"><h2>Wer die Beiträge wirtschaftlich trägt</h2><div class="bar" id="oWb"></div><div class="who" id="oWho"></div></div>
+<div class="blk"><h2>Beiträge nach Versicherungszweig</h2><div class="scroll"><table><thead><tr><th>Zweig</th><th>Bemessungs&shy;grundlage</th><th>Satz</th><th>Beitrag gesamt</th><th>trägt beschäftigte Person</th><th>trägt Werkstatt</th></tr></thead><tbody id="oB"></tbody><tfoot id="oBf"></tfoot></table></div></div>
+<div class="blk"><h2>Zu erstattende Beiträge</h2><div class="scroll"><table><caption id="oEc"></caption><thead><tr><th>Zweig</th><th>Leistungs&shy;träger</th><th>Bund, über das Land</th><th>Summe</th><th class="l">Rechtsgrundlage</th></tr></thead><tbody id="oE"></tbody><tfoot id="oEf"></tfoot></table></div>
+<p class="mut" id="oAf" style="margin-top:12px"></p>
+<h3 style="margin:30px 0 8px">Rentenversicherung im Einzelnen</h3><p id="oRt" style="margin-bottom:12px"></p>
+<div class="scroll"><table><thead><tr><th>Teil des Beitrags</th><th>Betrag</th><th>Satz</th><th>Beitrag</th><th class="l">trägt</th><th class="l">erstattet</th></tr></thead><tbody id="oR"></tbody><tfoot id="oRf"></tfoot></table></div>
+<div class="act"><button class="btn" type="button" id="cp">Erstattung kopieren</button><button class="btn" type="button" id="dl" hidden>Als CSV laden</button><span class="mut" id="cpm" role="status"></span></div></div>
+<div class="blk two"><div><h2>Entgeltabrechnung</h2><table><tbody id="oN"></tbody><tfoot class="big" id="oNf"></tfoot></table></div>
+<div><h2>Erstattung beantragen</h2><ul class="hin" id="oF"></ul></div></div>
+<div class="blk last two"><div><h2>Bitte prüfen</h2><ul class="hin" id="oH"></ul></div>
+<div><h2>Grundlagen</h2><ul class="hin">
+<li><b>Rechenwerte 2027</b><span id="oW"></span></li>
+<li><b>Nicht enthalten</b>Lohnsteuerberechnung, Unfallversicherung, Umlagen U1, U2 und Insolvenzgeld, Beiträge für 2026 bei der Märzklausel, halber Pflegebeitrag bei Beihilfe.</li>
+<li><b>Rundung</b>Jeder hälftige Anteil wird einzeln gerundet, die Summe entsteht danach (§ 2 Beitragsverfahrensverordnung). Andere Programme können um einen Cent abweichen.</li>
+<li><b>Begriffe</b>Arbeitsentgelt der Werkstatt: Grundbetrag, Steigerungsbetrag und Einmalzahlung. Beitragspflichtiges Entgelt: Arbeitsentgelt der Werkstatt und Arbeitsförderungsgeld.</li>
+<li><b>Vorschriften, Rechtsstand 27. Dezember 2026</b><span id="oV"></span></li>
+<li>Die Seite ersetzt kein zertifiziertes Abrechnungsprogramm und keine Auskunft der Einzugsstelle.</li></ul></div></div>
+</div></section>
+</main>
+<div id="tip" hidden></div>
+<style>
+.top{padding-top:calc(26px + env(safe-area-inset-top))}
+#inst{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;border:1px solid var(--line);border-radius:8px;background:var(--soft);padding:12px 14px;margin-bottom:18px;font-size:15px}
+#inst p{flex:1 1 240px}
+.btn,.steps a,summary{touch-action:manipulation}
+@media(max-width:760px){
+body{padding-bottom:calc(64px + env(safe-area-inset-bottom));-webkit-text-size-adjust:100%}
+.wrap{padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right))}
+.top{padding-block:calc(14px + env(safe-area-inset-top)) 14px}
+.top h1{font-size:24px}.top p{font-size:14px;margin-top:6px}
+.steps{position:fixed;z-index:8;inset:auto 0 0;margin:0;gap:0;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.steps a{flex:1;text-align:center;color:var(--mut);border-radius:0;min-height:56px;padding:16px 8px;border-top:3px solid transparent}
+.steps a[aria-current]{color:var(--lt);border-top-color:var(--lt);background:none}
+#vD{padding-block:18px 28px}
+.intro .btn{flex:1 1 40%;padding-inline:8px;font-size:15px}
+body:has(#vB:not([hidden])) .top p{display:none}
+fieldset{padding:18px 0 20px}
+.go .btn{flex:1 1 100%;min-height:52px}
+.act .btn{flex:1 1 100%}
+.res{padding-block:20px 24px}.blk{padding-block:28px 0}.last{padding-bottom:32px}
+h2{font-size:23px}
+input,select{scroll-margin-block:90px}
+}
+</style>
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const eur=x=>x.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' €',pz=x=>x.toLocaleString('de-DE',{minimumFractionDigits:1,maximumFractionDigits:3})+' %';
+const zahl=s=>{s=String(s).replace(/[\s€%]/g,'');if(!s)return NaN;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');return /^\d+(\.\d+)?$/.test(s)?+s:NaN};
+const MON='Januar Februar März April Mai Juni Juli August September Oktober November Dezember'.split(' ');
+const LAND='Baden-Württemberg,Bayern,Berlin,Brandenburg,Bremen,Hamburg,Hessen,Mecklenburg-Vorpommern,Niedersachsen,Nordrhein-Westfalen,Rheinland-Pfalz,Saarland,Sachsen,Sachsen-Anhalt,Schleswig-Holstein,Thüringen'.split(',');
+$('mon').innerHTML=MON.map((m,i)=>`<option value="${i}">${m} 2027</option>`).join('');
+$('land').innerHTML=LAND.map(l=>`<option${l=='Hessen'?' selected':''}>${l}</option>`).join('');
+const WERTE=[['bg','Bezugsgröße im Monat',4130,'€'],['kva','Krankenversicherung, allgemein',14.6,'%'],['kve','Krankenversicherung, ermäßigt',14,'%'],['zbd','Durchschnittlicher Zusatzbeitrag',2.9,'%'],['pv','Pflegeversicherung',3.6,'%'],['zu','Zuschlag für Kinderlose',.9,'%'],['rv','Rentenversicherung',18.6,'%'],['bbgk','Beitragsbemessungsgrenze Kranken- und Pflegeversicherung',6375,'€'],['bbgr','Beitragsbemessungsgrenze Rentenversicherung',8850,'€']];
+$('werte').innerHTML=WERTE.map(([k,n,v,e])=>`<div class="f"><label for="w_${k}">${n} in ${e=='€'?'Euro':'Prozent'}</label><input id="w_${k}" inputmode="decimal" value="${v.toLocaleString('de-DE',{useGrouping:false})}"></div>`).join('');
+
+/*RECHNEN*/
+const r=x=>Math.round(x*100+1e-6)/100;
+const afoeg=a=>a<=299?52:a<351?r(351-a):0;
+// Monat als Zahl, in dem ein Lebensalter vollendet wird (am Tag vor dem Geburtstag)
+const voll=([y,m,t],mon)=>y*12+m-1+mon-(t==1?1:0);
+// Regelaltersgrenze nach § 235 SGB VI
+const rag=g=>voll(g,65*12+(g[0]>=1964?24:g[0]>=1959?12+(g[0]-1958)*2:Math.max(g[0]-1946,0)));
+function rechne(d,w){
+ const ix=2027*12+d.mon,nachR=ix>rag(d.geb),rvfrei=d.rente=='alt'&&nachR&&!d.verz;
+ const t=d.tage/30,g=r(w.bg*.2*t),m=rvfrei?0:r(w.bg*.8*Math.max(d.tage-d.fehl,0)/30);
+ // Arbeitsförderungsgeld: Einmalzahlung zählt im Monat der Zahlung mit (§ 59 SGB IX)
+ const arb=r(d.grund+d.steig),wa=r(arb+d.einmal),af=d.afauto?afoeg(wa):d.af,lfd=r(arb+af),brutto=r(lfd+d.einmal);
+ // Einmalzahlung: anteilige Jahresgrenze und Märzklausel (§ 23a Abs. 3 bis 5 SGB IV)
+ const jt=d.jt??d.mon*30+d.tage,vor=d.vor??r(lfd*d.mon),gk=r(w.bbgk/30*jt),gr=r(w.bbgr/30*jt);
+ const lk=Math.min(lfd,r(w.bbgk*t)),lr=Math.min(lfd,r(w.bbgr*t));
+ const maerz=d.einmal>0&&d.mon<3&&d.vj&&r(vor+lk+d.einmal)>gk;
+ const teil=(gz,l)=>maerz?0:Math.max(0,Math.min(d.einmal,r(gz-vor-l))),sk=teil(gk,lk),sr=teil(gr,lr);
+ const ges=maerz?lfd:brutto,ek=r(lk+sk),er=r(lr+sr);
+ const fall=ges<=g?'A':lfd<=g?'B':'C';
+ const Bk=Math.max(ek,g),e=er,Br=rvfrei?0:Math.max(e,m);
+ const kvS=d.rente=='keine'?w.kva:w.kve,zb=lfd<=g?w.zbd:d.zbk;
+ const halb=(b,s)=>r(b*s/200);
+ // Kranken- und Pflegeversicherung: bis 20 % allein, durch Einmalzahlung nur der übersteigende Teil hälftig, sonst hälftig
+ const kp=(s,ab=0)=>{const ma=b=>r(b*(s/2-ab)/100);return fall=='A'?[0,r(2*halb(Bk,s))]:fall=='B'?[ma(Bk-g),r((g*s+(Bk-g)*s/2)/100)]:[ma(Bk),halb(Bk,s)]};
+ const ab=d.eltern?Math.min(Math.max(d.kz-1,0),4)*.25:0;
+ const kv=kp(kvS),zs=kp(zb),pv=kp(w.pv,ab);
+ const zuPfl=!d.eltern&&d.geb[0]>=1940&&ix>voll(d.geb,23*12);
+ const zu=zuPfl?r(Bk*w.zu/100):0;
+ const s=w.rv,rvM=fall=='A'||rvfrei?0:halb(fall=='B'?e-g:e,s);
+ const rvT=rvfrei?0:fall=='A'?r(2*halb(Br,s)):r((fall=='B'?g*s+(e-g)*s/2+(Br-e)*s:e*s/2+(Br-e)*s)/100);
+ const bund=ges<=m?r((m-ges)*s/100):0;
+ const Z=[
+  {n:'Krankenversicherung',b:Bk,s:kvS,ma:kv[0],tr:kv[1],lt:kv[1],bu:0,q:'§ 251 Abs. 2 Satz 2 SGB V'},
+  {n:'Zusatzbeitrag',b:Bk,s:zb,ma:zs[0],tr:zs[1],lt:zs[1],bu:0,q:'§ 251 Abs. 2 Satz 2 SGB V'},
+  {n:'Pflegeversicherung',b:Bk,s:w.pv,ab,ma:pv[0],tr:pv[1],lt:pv[1],bu:0,q:'§ 59 Abs. 1 SGB XI, § 251 Abs. 2 SGB V'},
+  {n:'Zuschlag für Kinderlose',b:zu?Bk:0,s:zu?w.zu:0,ma:zu,tr:0,lt:0,bu:0,q:'keine Erstattung, § 59 Abs. 5 SGB XI'},
+  {n:'Rentenversicherung',b:Br,s:rvfrei?0:s,ma:rvM,tr:rvT,lt:r(rvT-bund),bu:bund,q:rvfrei?'versicherungsfrei, § 5 Abs. 4 SGB VI':'§ 179 Abs. 1 SGB VI'}];
+ const sum=k=>r(Z.reduce((a,z)=>a+z[k],0));
+ const ma=sum('ma'),tr=sum('tr'),lt=sum('lt'),bu=sum('bu');
+ return{t,g,m,gk,arb,wa,af,lfd,ges,brutto,er,sk,sr,maerz,nachR,rvfrei,fall,kvS,zb,ab,zu,Z,ma,tr,lt,bu,all:r(ma+tr),bgs:(d.rente=='keine'?'1':'3')+(rvfrei?'0':'1')+'01',netto:r(brutto-ma-d.steuer-d.sonst),erm:d.rente!='keine'};
+}
+/*ENDE*/
+
+let D,W,R;
+const setE=(id,t)=>{const i=$(id);i.setAttribute('aria-invalid',!!t);let s=i.parentNode.querySelector('.e');if(t&&!s){s=document.createElement('small');s.className='e';i.after(s)}if(s)s.textContent=t||''};
+function lesen(zeig){
+ let ok=true;const f=(id,p,t)=>{const v=zahl($(id).value),x=!isNaN(v)&&p(v);if(!x)ok=false;if(zeig||x)setE(id,x?'':t);return v};
+ const eu=id=>f(id,v=>v<100000,'Bitte einen Betrag eingeben, zum Beispiel 133,00');
+ const G=$('geb').value.split('-').map(Number),gOk=G.length==3&&G[0]>1900&&G[0]<2015;if(!gOk)ok=false;if(zeig||gOk)setE('geb',gOk?'':'Bitte das Geburtsdatum eingeben');
+ const eltern=$('kind').value=='ja',au=$('afauto').checked,opt=(id,p,t)=>$(id).value.trim()&&!$('vor').closest('.f').hidden?f(id,p,t):(setE(id,''),undefined);
+ D={pers:$('pers').value.trim(),geb:G,mon:+$('mon').value,tage:f('tage',v=>Number.isInteger(v)&&v>=1&&v<=30,'Bitte 1 bis 30 eingeben'),grund:eu('grund'),steig:eu('steig'),einmal:eu('einmal'),afauto:au,af:0,vor:opt('vor',v=>v<1e6,'Bitte einen Betrag eingeben'),vj:$('vj').checked,verz:$('verz').checked,rente:$('rente').value,eltern,kz:eltern?f('kz',v=>Number.isInteger(v)&&v<=20,'Bitte eine ganze Zahl eingeben'):0,zbk:f('zbk',v=>v<=10,'Bitte einen Prozentsatz eingeben'),lt:$('lt').value,ltn:$('ltn').value.trim(),az:$('az').value.trim(),land:$('land').value,steuer:eu('steuer'),sonst:eu('sonst')};
+ D.fehl=f('fehl',v=>Number.isInteger(v)&&v<=(D.tage||30),'Höchstens so viele wie Sozialversicherungstage');
+ D.jt=opt('jt',v=>Number.isInteger(v)&&v>=D.tage&&v<=D.mon*30+30,'Zwischen den Tagen dieses Monats und '+(D.mon*30+30));
+ const hoch=afoeg(r(D.grund+D.steig+D.einmal))||0;if(!au)D.af=f('af',v=>v<=hoch,`Nach § 59 SGB IX sind höchstens ${eur(hoch)} möglich`);
+ W={};for(const[k]of WERTE)W[k]=f('w_'+k,v=>v>0,'Bitte einen Wert eingeben');
+ return ok;
+}
+function felder(){
+ const z=id=>zahl($(id).value)||0,wa=r(z('grund')+z('steig')+z('einmal')),G=$('geb').value.split('-').map(Number),x=G.length==3&&G[0]>1900?rag(G):0;
+ $('af').hidden=$('afauto').checked;$('kf').hidden=$('kind').value!='ja';
+ $('afh').textContent=$('afauto').checked?`bei ${eur(wa)} Arbeitsentgelt der Werkstatt: ${eur(afoeg(wa))}`:`höchstens ${eur(afoeg(wa))} bei ${eur(wa)} Arbeitsentgelt der Werkstatt`;
+ document.querySelectorAll('.jf').forEach(e=>e.hidden=!(z('einmal')>0&&wa+z('vor')>(z('w_bbgk')||6375)));
+ const nach=x&&2027*12+ +$('mon').value>x;$('vf').hidden=!(nach&&$('rente').value=='alt');
+ $('rah').textContent='Volle Rente: kein Krankengeld, ermäßigter Beitragssatz.'+(x?` Regelaltersgrenze: ${MON[x%12]} ${Math.floor(x/12)}.`:'');
+}
+const li=(b,t)=>`<li><b>${b}</b>${t}</li>`;
+function zeichne(){
+ R=rechne(D,W);const L=esc(D.lt),mj=MON[D.mon]+' 2027';
+ $('oT').textContent=mj;$('oP').textContent=[D.pers&&'Personalnummer '+D.pers,D.ltn||D.lt,D.az&&'Az. '+D.az].filter(Boolean).join(', ');
+ $('oBgs').innerHTML=[[R.bgs[0],R.erm?'Kranken&shy;versicherung, ermäßigt':'Kranken&shy;versicherung, allgemein'],[R.bgs[1],R.rvfrei?'keine Renten&shy;versicherung':'Renten&shy;versicherung'],['0','keine Arbeitslosen&shy;versicherung'],['1','Pflege&shy;versicherung']].map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join('');
+ $('oKp').innerHTML=[['Auszahlung an die beschäftigte Person',R.netto],['Beitragspflichtiges Entgelt',R.ges],['Erstattung durch den Leistungsträger',R.lt],['Erstattung durch den Bund',R.bu]].map(x=>`<div><b>${eur(x[1])}</b>${x[0]}</div>`).join('');
+ const G=eur(R.g);
+ $('oFall').textContent={A:'Die Werkstatt trägt alle Beiträge allein',B:'Die Einmalzahlung überschreitet die Grenze',C:'Das laufende Entgelt liegt über der Grenze'}[R.fall];
+ $('oFallT').textContent={A:`Das beitragspflichtige Entgelt von ${eur(R.ges)} liegt nicht über 20 Prozent der Bezugsgröße (${G}). ${R.zu?'Die beschäftigte Person zahlt nur den Zuschlag für Kinderlose.':'Die beschäftigte Person zahlt keine Beiträge.'}`,B:`Bis ${G} trägt die Werkstatt die Beiträge allein. Den Teil darüber, ${eur(r(R.ges-R.g))}, tragen Werkstatt und beschäftigte Person je zur Hälfte${R.sk<D.einmal?', soweit er beitragspflichtig ist':''}.`,C:`Das laufende Entgelt übersteigt 20 Prozent der Bezugsgröße (${G}). Werkstatt und beschäftigte Person tragen die Beiträge aus dem Entgelt je zur Hälfte. Den Anteil der Werkstatt erstattet der Leistungsträger.${R.bu?' Die Rentenbeiträge aus der Aufstockung erstattet der Bund.':''}`}[R.fall];
+ $('oM').hidden=!R.maerz;$('oMt').textContent=R.maerz?`Die Einmalzahlung von ${eur(D.einmal)} übersteigt zusammen mit dem Entgelt die anteilige Grenze von ${eur(R.gk)}. Sie gehört deshalb zum letzten Abrechnungsmonat 2026 (§ 23a Abs. 4 SGB IV). Die Beiträge darauf sind mit den Werten von 2026 gesondert zu berechnen. In den Beiträgen und Erstattungen dieser Seite fehlen sie. Die Auszahlung ist deshalb noch zu hoch.`:'';
+ const mx=Math.max(R.m,R.ges,R.g),luk=r(Math.max(R.m-R.ges,0)),rest=mx-Math.max(R.m,R.ges);
+ $('oRl').innerHTML=`<span>Beitragspflichtiges Entgelt <b>${eur(R.ges)}</b></span>${luk?`<span>Aufstockung für die Rentenversicherung <b>${eur(r(luk))}</b></span>`:''}`;
+ $('oRb').innerHTML=`<i style="flex:${Math.max(R.ges,1)};background:var(--ink)" tabindex="0" data-t="Beitragspflichtiges Entgelt ${eur(R.ges)}"></i>${luk?`<i style="flex:${luk};background:var(--bund)" tabindex="0" data-t="Bis 80 Prozent der Bezugsgröße: ${eur(r(luk))}. Beiträge daraus erstattet der Bund."></i>`:''}${rest?`<i style="flex:${rest};background:var(--soft)"></i>`:''}`;
+ $('oTk').innerHTML=`<span class="z" style="left:${R.g/mx*100}%">20 %: ${G}</span>${R.m?`<span class="a" style="right:${100-R.m/mx*100}%">80 %${D.fehl?', gekürzt':''}: ${eur(R.m)}</span>`:''}`;
+ const P=[['Leistungsträger',R.lt,'--lt','erstattet der Werkstatt'],['Bund',R.bu,'--bund','erstattet über das Land'],['Beschäftigte Person',R.ma,'--ma','wird vom Entgelt abgezogen']];
+ $('oWb').innerHTML=P.filter(p=>p[1]>0).map(p=>`<i style="flex:${p[1]};background:var(${p[2]})" tabindex="0" data-t="${p[0]}: ${eur(p[1])}, ${pz(Math.round(p[1]/R.all*1000)/10)} der Beiträge"></i>`).join('');
+ $('oWho').innerHTML=P.map(p=>`<div><i style="background:var(${p[2]})"></i>${p[0]}<b>${eur(p[1])}</b><span class="mut">${p[3]}</span></div>`).join('');
+ $('oB').innerHTML=R.Z.map(z=>`<tr><td class="name">${z.n}</td><td>${z.s?eur(z.b):'–'}</td><td>${z.s?pz(z.s):'–'}</td><td>${eur(r(z.ma+z.tr))}</td><td>${eur(z.ma)}</td><td>${eur(z.tr)}</td></tr>`).join('');
+ $('oBf').innerHTML=`<tr><td class="name">Summe</td><td></td><td></td><td>${eur(R.all)}</td><td>${eur(R.ma)}</td><td>${eur(R.tr)}</td></tr>`;
+ $('oEc').textContent=`${mj}, ${D.lt}${D.ltn?': '+D.ltn:''}${D.az?', Az. '+D.az:''}`;
+ $('oE').innerHTML=R.Z.map(z=>`<tr><td class="name">${z.n}</td><td>${z.lt?eur(z.lt):'–'}</td><td>${z.bu?eur(z.bu):'–'}</td><td>${z.lt+z.bu?eur(r(z.lt+z.bu)):'–'}</td><td class="l">${z.q}</td></tr>`).join('');
+ $('oEf').innerHTML=`<tr><td class="name">Summe</td><td>${eur(R.lt)}</td><td>${eur(R.bu)}</td><td>${eur(r(R.lt+R.bu))}</td><td></td></tr>`;
+ $('oAf').textContent=R.af?`Zusätzlich zahlt der Leistungsträger das Arbeitsförderungsgeld von ${eur(R.af)} (§ 59 SGB IX). Es ist kein Beitrag und steht deshalb nicht in der Summe.`:'In diesem Monat gibt es kein Arbeitsförderungsgeld (§ 59 SGB IX).';
+ $('oRt').textContent=R.rvfrei?'Die Person bezieht nach der Regelaltersgrenze eine Altersvollrente. Sie ist versicherungsfrei, auch die Werkstatt zahlt keinen Rentenbeitrag (§ 5 Abs. 4, § 172 Abs. 1 Satz 2 SGB VI).':`Die Grenze zwischen Leistungsträger und Bund ist das tatsächliche Entgelt von ${eur(R.ges)} (§ 179 Abs. 1 SGB VI). Die ${eur(R.g)} entscheiden nur, ob die beschäftigte Person mitzahlt (§ 168 SGB VI).`;
+ $('oR').innerHTML=rvTeile().map(t=>`<tr><td class="name">${t[0]}</td><td>${eur(t[1])}</td><td>${pz(t[2])}</td><td>${eur(t[3])}</td><td class="l">${t[4]}</td><td class="l">${t[5]}</td></tr>`).join('');
+ $('oRf').innerHTML=`<tr><td class="name">Summe</td><td></td><td></td><td>${eur(r(R.Z[4].ma+R.Z[4].tr))}</td><td></td><td></td></tr>`;
+ const N=[['Grundbetrag',D.grund],['Steigerungsbetrag',D.steig],D.einmal?['Einmaliges Arbeitsentgelt',D.einmal]:0,['Arbeitsentgelt der Werkstatt',R.wa,1],['Arbeitsförderungsgeld',R.af],['Bruttobetrag',R.brutto,1],...R.Z.filter(z=>z.ma).map(z=>[z.n,-z.ma]),D.steuer?['Lohnsteuer und Zuschläge',-D.steuer]:0,D.sonst?['Sonstige Abzüge',-D.sonst]:0].filter(Boolean);
+ $('oN').innerHTML=N.map(n=>`<tr${n[2]?' style="font-weight:600"':''}><td>${n[0]}</td><td>${n[1]<0?'− '+eur(-n[1]):eur(n[1])}</td></tr>`).join('');
+ $('oNf').innerHTML=`<tr><td>Auszahlung</td><td>${eur(R.netto)}</td></tr>`;
+ $('oF').innerHTML=li(`${L}: ${eur(R.lt)}`,`${esc(D.ltn||'Behörde noch eintragen')}${D.az?', Aktenzeichen '+esc(D.az):''}. Ablauf und Termin richten sich nach der Vereinbarung mit dem Leistungsträger.`)
+  +li(`Bund: ${eur(R.bu)}`,`Zuständig ist die Stelle, die das Land ${esc(D.land)} bestimmt hat. Die Jahresabrechnung für 2027 ist bis 31. März 2028 einzureichen. Abschläge zahlt das Land bis 1. Februar, 1. Mai, 1. August und 1. November. Offene Restbeträge folgen bis 31. Mai 2028.`)
+  +(R.ma?li(`Nicht erstattungsfähig: ${eur(R.ma)}`,'Diesen Anteil trägt die beschäftigte Person selbst.'):'');
+ const H=[];
+ H.push(['Zusatzbeitrag',R.zb===W.zbd&&R.lfd<=R.g?`Es gilt der durchschnittliche Satz von ${pz(W.zbd)}, nicht der Satz der Krankenkasse (§ 242 Abs. 3 SGB V).`:`Es gilt der Satz der Krankenkasse, hier ${pz(R.zb)}, weil das laufende Entgelt über ${G} liegt.`]);
+ if(R.zu)H.push(['Zuschlag für Kinderlose',`${pz(W.zu)} aus ${eur(R.Z[3].b)}. Die Werkstatt behält ihn vom Entgelt ein. Das Bundessozialgericht hat bestätigt, dass er nicht erstattet wird (B 12 KR 14/09 R).`]);
+ else if(!D.eltern)H.push(['Zuschlag für Kinderlose','Er fällt erst nach dem Monat an, in dem das 23. Lebensjahr vollendet ist. Wer vor 1940 geboren ist, zahlt ihn nicht.']);
+ else H.push(['Kinder',R.ab?`Abschlag von ${pz(R.ab)}. Er mindert nur den Anteil der beschäftigten Person${R.fall=='A'?'. Hier wirkt er sich nicht aus, weil die Werkstatt den Beitrag allein trägt':''} (§ 59a SGB XI).`:'Kein Zuschlag. Einen Abschlag gibt es erst ab dem zweiten Kind unter 25 Jahren.']);
+ if(W.zu==.9)H.push(['Verkündung steht aus','Der Zuschlag von 0,9 Prozent steht im Pflegeneuordnungsgesetz. Ende Dezember 2026 war es noch nicht verkündet. Ohne Verkündung bleibt es bei 0,6 Prozent. Den Satz können Sie bei den Rechenwerten ändern.']);
+ if(R.fall=='B')H.push(['Einmalzahlung','Die hälftige Teilung gilt nur für den Teil über der Grenze (§ 168 Abs. 2 SGB VI, für Kranken- und Pflegeversicherung B 12 P 1/12 R).']);
+ if(D.tage<30)H.push(['Teilmonat',`Die Grenzwerte sind auf ${D.tage} von 30 Tagen gekürzt. Das Arbeitsförderungsgeld ist nicht gekürzt, bitte mit dem Leistungsträger klären.`]);
+ if(D.einmal&&D.afauto){const o=afoeg(R.arb);if(o>R.af)H.unshift(['Arbeitsförderungsgeld',`Die Einmalzahlung zählt zum Arbeitsentgelt dieses Monats. Deshalb sinkt das Arbeitsförderungsgeld von ${eur(o)} auf ${eur(R.af)} (§ 59 Abs. 1 SGB IX, Bundestagsdrucksache 21/6000, Seite 38).`])}
+ if(!R.maerz&&R.sk<D.einmal)H.push(['Anteilige Jahresgrenze',`Von der Einmalzahlung sind in der Kranken- und Pflegeversicherung ${eur(R.sk)} beitragspflichtig, in der Rentenversicherung ${eur(R.sr)} (§ 23a Abs. 3 SGB IV).`]);
+ if(D.fehl)H.push(['Unbezahlte Fehltage',`Für ${D.fehl} Kalendertage entfällt die Mindestgrundlage der Rentenversicherung und damit auch die Erstattung des Bundes. Die Mindestgrundlage der Kranken- und Pflegeversicherung ist nicht gekürzt. Bitte beides mit der Einzugsstelle abstimmen. Dauert die Unterbrechung länger als einen Monat, endet die Versicherung in der Regel.`]);
+ if(D.land=='Sachsen'&&R.fall!='A')H.push(['Sachsen','Die abweichende Aufteilung in Sachsen (§ 58 Abs. 3 SGB XI) gilt nach dem Wortlaut nicht für Werkstattbeschäftigte. Für sie gilt § 59 Abs. 1 SGB XI.']);
+ if(R.nachR)H.push(['Regelaltersgrenze erreicht',`Der Arbeitsbereich endet in der Regel mit dem Monat, in dem die Grenze erreicht ist (§ 58 Abs. 1 SGB IX). ${D.rente=='em'?'Eine Erwerbsminderungsrente wird danach in der Regel zur Regelaltersrente, bitte die Rentenart prüfen (§ 115 Abs. 3 SGB VI). ':''}${D.rente=='alt'?'Bitte klären Sie mit der Einzugsstelle, ob der Personengruppenschlüssel 107 weiter gilt.':'Ohne Altersvollrente bleibt die Rentenversicherungspflicht bestehen.'}`]);
+ if(D.grund<133)H.push(['Grundbetrag','Er liegt unter 133 Euro, dem Ausbildungsgeld nach § 125 SGB III.']);
+ if(R.netto<0)H.push(['Auszahlung','Die Abzüge sind höher als das Entgelt.']);
+ $('oH').innerHTML=H.map(h=>li(...h)).join('');
+ $('oW').textContent=WERTE.map(([k,n,,e])=>`${n} ${e=='€'?eur(W[k]):pz(W[k])}`).join('; ')+'.';
+}
+// Rentenversicherung: Grenze der Erstattung ist das tatsächliche Entgelt (§ 179 Abs. 1 SGB VI)
+function rvTeile(){
+ if(R.rvfrei)return[];const z=R.Z[4],e=R.er,h=W.rv/2,L='Leistungsträger',w='Werkstatt',p='beschäftigte Person',n='niemand',g=eur(R.g),T=[];
+ if(R.fall=='A')T.push(['Tatsächliches Entgelt',e,W.rv,z.lt,w,L]);
+ if(R.fall=='B'){const a=r((e-R.g)*h/100);T.push([`Tatsächliches Entgelt bis ${g}`,R.g,W.rv,r(z.lt-a),w,L],[`Teil über ${g}, eine Hälfte`,r(e-R.g),h,a,w,L],[`Teil über ${g}, andere Hälfte`,r(e-R.g),h,z.ma,p,n])}
+ if(R.fall=='C')T.push(['Tatsächliches Entgelt, eine Hälfte',e,h,z.lt,w,L],['Tatsächliches Entgelt, andere Hälfte',e,h,z.ma,p,n]);
+ if(z.bu)T.push([D.fehl?'Aufstockung bis 80 % der Bezugsgröße, um Fehltage gekürzt':'Aufstockung bis 80 % der Bezugsgröße',r(R.m-R.ges),W.rv,z.bu,w,'Bund, über das Land']);
+ return T;
+}
+const Gz=(b,p,t)=>`<a href="https://www.gesetze-im-internet.de/${b}/__${p}.html">${t}</a>`;
+$('oV').innerHTML=[['sgb_5',235,'§ 235'],['sgb_5',242,'§ 242'],['sgb_5',251,'§ 251 SGB V'],['sgb_6',162,'§ 162'],['sgb_6',168,'§ 168'],['sgb_6',179,'§ 179'],['sgb_6',5,'§ 5'],['sgb_6',235,'§ 235 SGB VI'],['sgb_4','23a','§ 23a SGB IV'],['sgb_11',55,'§ 55'],['sgb_11',59,'§ 59 SGB XI'],['sgb_9_2018',59,'§ 59'],['sgb_9_2018',63,'§ 63 SGB IX'],['beitrvv',2,'§ 2 Beitragsverfahrensverordnung'],['aufwerstv',3,'§ 3 Erstattungsverordnung']].map(x=>Gz(...x)).join(', ')+', <a href="https://www.bmas.de/DE/Service/Gesetze-und-Gesetzesvorhaben/sozialversicherungs-rechengroessenverordnung-2027.html">Rechengrößen 2027</a>, <a href="https://dserver.bundestag.de/brd/2026/0727-26.pdf">Pflegeneuordnungsgesetz, Drucksache 727/26</a>.';
+
+function sicht(){
+ let b=location.hash=='#dashboard';if(b&&!lesen(true)){b=false;fehler()}
+ $('vD').hidden=b;$('vB').hidden=!b;$(b?'navB':'navD').setAttribute('aria-current','step');$(b?'navD':'navB').removeAttribute('aria-current');
+ if(b)zeichne();
+}
+function fehler(){$('fe').innerHTML='<span class="e">Bitte die markierten Felder prüfen.</span>';if(location.hash=='#dashboard')location.hash='daten';const x=document.querySelector('[aria-invalid=true]');if(x){const d=x.closest('details');if(d)d.open=true;x.focus()}}
+$('form').addEventListener('submit',e=>{e.preventDefault();if(!lesen(true))return fehler();$('fe').textContent='';if(location.hash=='#dashboard')sicht();else location.hash='dashboard';scrollTo(0,0)});
+addEventListener('hashchange',()=>{sicht();if(location.hash=='#dashboard')scrollTo(0,0)});
+$('form').addEventListener('input',e=>{felder();if(e.isTrusted)$('bsp').textContent='Eigene Eingaben. Nichts davon wird gespeichert.';if(e.target.getAttribute('aria-invalid')=='true')lesen(false)});
+const BSP={pers:'B-107',geb:'1990-05-14',mon:'0',tage:'30',fehl:'0',vor:'',jt:'',grund:'133,00',steig:'95,00',af:'52,00',einmal:'0,00',rente:'keine',kind:'nein',kz:'0',zbk:'2,90',lt:'Träger der Eingliederungshilfe',ltn:'Musterkreis, Sozialamt',az:'EGH 4711/27',land:'Hessen',steuer:'0,00',sonst:'0,00'};
+const fuell=(o,t)=>{for(const k in o)$(k).value=o[k];$('afauto').checked=$('vj').checked=true;$('verz').checked=false;$('bsp').textContent=t;document.querySelectorAll('[aria-invalid]').forEach(x=>setE(x.id,''));$('fe').textContent='';felder()};
+$('b1').onclick=()=>fuell(BSP,'Die Felder enthalten erfundene Beispielwerte.');
+$('b2').onclick=()=>fuell({...BSP,mon:'10',steig:'95,00',einmal:'750,00',rente:'em'},'Die Felder enthalten erfundene Beispielwerte mit Einmalzahlung im November.');
+$('b3').onclick=()=>fuell({...BSP,steig:'867,00'},'Die Felder enthalten erfundene Beispielwerte mit 1.000 Euro laufendem Entgelt.');
+$('b0').onclick=()=>{fuell({...BSP,pers:'',geb:'',grund:'',steig:'',zbk:'',ltn:'',az:''},'Bitte die Daten eintragen.');$('pers').focus()};
+const zeilen=()=>[['Abrechnung Werkstattentgelt',MON[D.mon]+' 2027'],['Personalnummer',D.pers],['Personengruppe','107'],['Beitragsgruppe',R.bgs],['Leistungsträger',D.lt],['Behörde',D.ltn],['Aktenzeichen',D.az],['Arbeitsentgelt der Werkstatt',eur(R.wa)],['Arbeitsförderungsgeld',eur(R.af)],['Beitragspflichtiges Entgelt',eur(R.ges)],[],['Zweig','Bemessungsgrundlage','Beitrag gesamt','Beschäftigte Person','Leistungsträger','Bund'],...R.Z.map(z=>[z.n,eur(z.b),eur(r(z.ma+z.tr)),eur(z.ma),eur(z.lt),eur(z.bu)]),['Summe','',eur(R.all),eur(R.ma),eur(R.lt),eur(R.bu)],[],['Rentenversicherung im Einzelnen','Betrag','Satz','Beitrag','trägt','erstattet'],...rvTeile().map(t=>[t[0],eur(t[1]),pz(t[2]),eur(t[3]),t[4],t[5]]),[],['Auszahlung',eur(R.netto)]];
+const meld=t=>{$('cpm').textContent=t;setTimeout(()=>$('cpm').textContent='',4000)};
+$('cp').onclick=()=>navigator.clipboard.writeText(zeilen().map(z=>z.join('\t')).join('\n')).then(()=>meld('Kopiert. In Excel oder eine E-Mail einfügen.'),()=>meld('Kopieren wurde vom Browser abgelehnt.'));
+const lokal={save:async({filename,data})=>{
+ const dat=new File([data],filename,{type:'text/csv'});
+ if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[dat]})){try{await navigator.share({files:[dat],title:filename});return'Datei weitergegeben.'}catch(e){if(e.name=='AbortError')return'Abgebrochen.'}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/csv;charset=utf-8'}));a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}};
+Promise.resolve(lokal).then(d=>{if(!d)return;$('dl').hidden=false;$('dl').onclick=async()=>{const q=s=>{s=String(s);if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};try{const m=await d.save({filename:`Werkstattentgelt-2027-${String(D.mon+1).padStart(2,'0')}.csv`,data:'\ufeff'+zeilen().map(z=>z.map(q).join(';')).join('\r\n')});meld(m||'Datei gespeichert.')}catch{meld('Die Datei wurde nicht gespeichert.')}}}).catch(()=>{});
+const tip=$('tip'),zt=(e,x,y)=>{const s=e.target.closest?.('[data-t]');tip.hidden=!s;if(s){tip.textContent=s.dataset.t;tip.style.left=Math.max(8,Math.min(x,innerWidth-tip.offsetWidth-8))+'px';tip.style.top=Math.max(8,y-tip.offsetHeight-12)+'px'}};
+document.addEventListener('pointermove',e=>zt(e,e.clientX+8,e.clientY));document.addEventListener('focusin',e=>{const b=e.target.getBoundingClientRect?.();if(b)zt(e,b.left,b.top)});
+felder();sicht();
+document.querySelectorAll('a[href^=http]').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer'});
+}
+{
+const $=i=>document.getElementById(i),da=matchMedia('(display-mode:standalone)').matches||navigator.standalone;let p;
+const zeig=(t,b)=>{$('instT').textContent=t;$('instB').hidden=!b;$('inst').hidden=false};
+if(!da&&location.protocol=='https:'&&/iPhone|iPad/.test(navigator.userAgent))zeig('Als App nutzen: in Safari auf „Teilen“ tippen, dann „Zum Home-Bildschirm“.');
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();p=e;zeig('Sie können dieses Programm als App auf Ihrem Gerät installieren.',true)});
+$('instB').onclick=async()=>{if(!p)return;p.prompt();await p.userChoice;p=null;$('inst').hidden=true};
+addEventListener('appinstalled',()=>$('inst').hidden=true);
+if('serviceWorker'in navigator&&location.protocol!='file:')navigator.serviceWorker.register('sw.js');
+}
+</script>
+</body>
+</html>
